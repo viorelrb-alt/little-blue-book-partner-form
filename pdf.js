@@ -1,7 +1,7 @@
 /* Builds the filled-in Partner Merchant Agreement as a real 2-page PDF, in the browser.
    Needs jsPDF (jspdf.umd.min.js) and fonts.js. Nothing leaves the device. */
 (function () {
-  window.DAVICA_PDF_VERSION = '20261216c';
+  window.DAVICA_PDF_VERSION = '20261216d';
   var TEAL = [27, 66, 66], INK = [34, 34, 34], MUT = [105, 105, 105], LINE = [160, 160, 160],
       FILL = [26, 52, 120], OK = [27, 110, 60], TINT = [234, 242, 241], WHITE = [255, 255, 255];
   var W = 630, H = 810, MX = 38, CW = W - 2 * MX, BOTTOM = H - 46;
@@ -22,7 +22,7 @@
   }
 
   window.DAVICA_BUILD_PDF = function (d) {
-    return loadImage('logo.png?v=20261216c').then(function (logo) {
+    return loadImage('logo.png?v=20261216d').then(function (logo) {
       var k = 1, doc;
       for (;;) {
         doc = build(d, logo, k);
@@ -63,7 +63,18 @@
       doc.addImage(logo, 'PNG', W - MX - lw, 28, lw, lh);
       y = 108;
     }
-    function newPage() { doc.addPage([W, H]); pageDecor(); }
+    function infoBox() {
+      var top = y, bh = S(78), half = (CW - 24 - 16) / 2, x1 = MX + 12, x2 = MX + 12 + half + 16;
+      draw(INK); doc.setLineWidth(0.7); doc.roundedRect(MX, top, CW, bh, 8, 8, 'S');
+      y = top + S(17); var r1 = y;
+      field('Company name (\u201CClient\u201D)', d.company, x1, half);
+      y = r1; field('Contact person name & title', d.contact, x2, half);
+      y = r1 + S(29); var r2 = y;
+      field('Email address', d.email, x1, half);
+      y = r2; field('Phone number', d.phone, x2, half);
+      y = top + bh + S(8);
+    }
+    function newPage() { doc.addPage([W, H]); pageDecor(); if (doc.getNumberOfPages() === 2) infoBox(); }
     function need(h) { if (y + h > BOTTOM) newPage(); }
 
     function heading(t) {
@@ -208,16 +219,18 @@
       try { var sw2 = Math.min(210, sigH / d.sigRatio); doc.addImage(d.signature, 'PNG', MX + 4, y + 3, sw2, sw2 * d.sigRatio); } catch (e) {}
     }
     y += sigH + S(8); draw(TEAL); doc.setLineWidth(1);
-    doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
-    font('normal', 9, FILL); doc.text(d.sigDate || '', MX + sigW + 22, y - 3);
+    var dcx = (MX + sigW + 18 + MX + CW) / 2;
+    doc.line(MX + sigW + 18, y, MX + CW, y);
+    font('normal', 9.5, FILL); doc.text(d.sigDate || '', dcx, y - 4, { align: 'center' });
     y += S(24);
     font('normal', 8.2, INK); doc.text('DaVica Media & Publishing – Authorized Representative Signature:', MX, y);
     doc.text('Date:', MX + sigW + 18, y);
     if (d.dvSig) {
       try { var dw = Math.min(210, sigH / d.dvRatio); doc.addImage(d.dvSig, 'PNG', MX + 4, y + 3, dw, dw * d.dvRatio); } catch (e) {}
     }
-    y += sigH + S(8); draw(TEAL); doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
-    font('normal', 9, FILL); doc.text(d.dvDate || '', MX + sigW + 22, y - 3);
+    y += sigH + S(8); draw(TEAL);
+    doc.line(MX + sigW + 18, y, MX + CW, y);
+    font('normal', 9.5, FILL); doc.text(d.dvDate || '', dcx, y - 4, { align: 'center' });
 
     var n = doc.getNumberOfPages();
     for (var p = 1; p <= n; p++) {
