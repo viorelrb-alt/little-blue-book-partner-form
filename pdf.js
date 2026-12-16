@@ -66,7 +66,7 @@
     function need(h) { if (y + h > BOTTOM) newPage(); }
 
     function heading(t) {
-      need(S(36)); y += S(6);
+      need(S(62)); y += S(6);
       doc.setFont('times', 'bold'); doc.setFontSize(11.5); col(TEAL); doc.text(t, MX, y);
       y += S(15);
     }
@@ -154,7 +154,7 @@
     para(d.clauses.s32, { after: S(5) });
 
     // optional box
-    var orh = S(21), socH = S(34), optH = 4 * orh + socH + 10;
+    var orh = S(21), socH = S(34), addH = S(58), optH = 4 * orh + socH + addH + 10;
     need(optH + 4);
     var optTop = y - 2;
     draw(MUT); doc.setLineWidth(0.7); doc.roundedRect(MX, optTop, CW, optH, 7, 7, 'S');
@@ -176,12 +176,16 @@
       font('normal', 8.2, INK); doc.text(s[1], x + 14, y - 1);
       mark(on, x + sw - 14, y - 1);
     });
-    y = optTop + optH + S(11);
-
-    need(S(48));
-    font('bold', 8.6, INK); doc.text('Additional services:', MX, y); y += S(13);
-    ruled(d.additional, 2, 3);
-    y += S(2);
+    y += S(20);
+    font('bold', 8.6, INK); doc.text('Additional services:', MX + 10, y); y += S(12);
+    (function () {
+      var ls = lines(d.additional, CW - 26, 2), lh = S(14);
+      for (var i = 0; i < 2; i++) {
+        font('normal', S(9), FILL); doc.text(ls[i] || '', MX + 12, y);
+        draw(LINE); doc.setLineWidth(0.5); doc.line(MX + 10, y + 4, MX + CW - 10, y + 4); y += lh;
+      }
+    })();
+    y = optTop + optH + S(8);
 
     heading('4. Exclusivity'); d.clauses.s4.forEach(function (t) { para(t); });
     heading('5. Permission to Use Business Materials'); d.clauses.s5.forEach(function (t) { para(t); });
@@ -194,7 +198,7 @@
     ruled(d.notes, 1, 3);
 
     // signatures
-    need(S(130)); y += S(8);
+    need(S(190)); y += S(8);
     var sigW = CW - 140;
     font('normal', 8.2, INK); doc.text('Client – Authorized Representative Signature:', MX, y);
     doc.text('Date:', MX + sigW + 18, y);
@@ -208,7 +212,11 @@
     y += S(24);
     font('normal', 8.2, INK); doc.text('DaVica Media & Publishing – Authorized Representative Signature:', MX, y);
     doc.text('Date:', MX + sigW + 18, y);
-    y += S(30); draw(TEAL); doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
+    if (d.dvSig) {
+      try { var dw = Math.min(150, sigH / d.dvRatio); doc.addImage(d.dvSig, 'PNG', MX + 4, y + 3, dw, dw * d.dvRatio); } catch (e) {}
+    }
+    y += sigH + S(8); draw(TEAL); doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
+    font('normal', 9, FILL); doc.text(d.dvDate || '', MX + sigW + 22, y - 3);
 
     var n = doc.getNumberOfPages();
     for (var p = 1; p <= n; p++) {

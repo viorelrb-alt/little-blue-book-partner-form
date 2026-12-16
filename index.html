@@ -216,8 +216,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="pad" data-sig="agreement"><canvas></canvas><div class="hint">Sign here with your finger</div></div>
   <button type="button" class="btn light small noprint" data-clear="agreement" style="margin-top:8px">Clear signature</button></div>
  <label class="field"><span>Date</span><input type="date" data-key="sig_date_1" data-today></label>
- <div class="sig"><span>DaVica Media &amp; Publishing – Authorized Representative Signature</span>
-  <div class="davica">DaVica Media &amp; Publishing signs after receiving this form.</div></div>
+ <div class="sig" style="margin-top:22px"><span>DaVica Media &amp; Publishing – Authorized Representative Signature</span>
+  <div class="pad" data-sig="davica"><canvas></canvas><div class="hint">DaVica signs here with a finger</div></div>
+  <button type="button" class="btn light small noprint" data-clear="davica" style="margin-top:8px">Clear signature</button></div>
+ <label class="field"><span>Date</span><input type="date" data-key="sig_date_dv"></label>
 </div>
 
 <h2 class="noprint">Save your copy</h2>
@@ -309,8 +311,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
     function find(p){return all.filter(function(t){return t.indexOf(p)===0})}
     var sg=sigs.agreement,sig=state.sig_agreement||(sg.has()?sg.el.toDataURL():''),ratio=.4;
     if(sg&&sg.el&&sg.el.width)ratio=sg.el.height/sg.el.width;
+    var dv=sigs.davica,dvSig=state.sig_davica||(dv&&dv.has()?dv.el.toDataURL():''),dvRatio=.4;
+    if(dv&&dv.el&&dv.el.width)dvRatio=dv.el.height/dv.el.width;
     return {sel:sel,date:us(state.date),company:state.company,address:state.address,contact:state.contact,email:state.email,phone:state.phone,
-      additional:state.additional,offer:state.offer,notes:state.notes,signature:sig,sigRatio:Math.min(ratio,.5),sigDate:us(state.sig_date_1),
+      additional:state.additional,offer:state.offer,notes:state.notes,signature:sig,sigRatio:Math.min(ratio,.5),sigDate:us(state.sig_date_1),dvSig:dvSig,dvRatio:Math.min(dvRatio,.5),dvDate:us(state.sig_date_dv),
       clauses:{s1:find('1.'),s2:find('2.'),s31:find('3.1.')[0],s32:find('3.2.')[0],s4:find('4.'),s5:find('5.'),s6:find('6.')}};
   }
   $('#save').addEventListener('click',function(){
