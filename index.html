@@ -235,9 +235,9 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 </main>
 <footer><div class="wrap">DaVica Media &amp; Publishing</div></footer>
 
-<script src="jspdf.umd.min.js?v=20261216d"></script>
-<script src="fonts.js?v=20261216d"></script>
-<script src="pdf.js?v=20261216d"></script>
+<script src="jspdf.umd.min.js?v=20261216e"></script>
+<script src="fonts.js?v=20261216e"></script>
+<script src="pdf.js?v=20261216e"></script>
 <script>
 (function(){
   var KEY='davica-partner-agreement-v1';
@@ -328,7 +328,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   }
   $('#save').addEventListener('click',function(){
     var m=missing(),btn=this;
-    if(window.DAVICA_PDF_VERSION!=='20261216d'){say('A newer version is available. Reloading…');setTimeout(function(){location.href=location.pathname+'?r='+Date.now()},700);return}
+    if(window.DAVICA_PDF_VERSION!=='20261216e'){say('A newer version is available. Reloading…');setTimeout(function(){location.href=location.pathname+'?r='+Date.now()},700);return}
     if(!window.jspdf||!window.DAVICA_BUILD_PDF){say('The PDF tool did not load. Check your connection and try again.');return}
     btn.disabled=true;say('Making your PDF…');
     window.DAVICA_BUILD_PDF(collect()).then(function(doc){
