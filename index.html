@@ -109,7 +109,9 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   h2{break-after:avoid;margin-top:18pt}
   .part2{break-before:page}
   label.opt{break-inside:avoid;box-shadow:none!important}
-  label.opt .st{display:block!important;flex:0 0 100%;margin-top:4px;color:#444}
+  label.opt{flex-wrap:wrap}
+  label.opt .txt{flex:1 1 calc(100% - 50px)}
+  label.opt .st{display:block!important;flex:0 0 100%;margin:2px 0 0 42px;color:#444}
   label.opt.sel .st{color:#1d6b34}
   label.opt.sel{border-color:#1d6b34!important;border-width:2px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
