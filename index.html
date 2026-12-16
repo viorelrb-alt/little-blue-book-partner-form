@@ -220,14 +220,17 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 
 <h2 class="noprint">Save your copy</h2>
 <div class="actions noprint">
- <button type="button" class="btn" id="save">Save to phone</button>
+ <button type="button" class="btn" id="save">Save PDF to phone</button>
  <button type="button" class="btn light" id="print">Print / save as PDF</button>
 </div>
 <p id="status" class="noprint" role="status" aria-live="polite"></p>
-<p class="muted noprint"><b>Save to phone</b> downloads a copy of your filled-in form. <b>Print / save as PDF</b> opens your print dialog. Choose “Save as PDF” there.</p>
+<p class="muted noprint"><b>Save PDF to phone</b> downloads your filled-in agreement as a PDF file. <b>Print / save as PDF</b> opens your print dialog. Choose “Save as PDF” there.</p>
 </main>
 <footer><div class="wrap">DaVica Media &amp; Publishing</div></footer>
 
+<script src="jspdf.umd.min.js"></script>
+<script src="fonts.js"></script>
+<script src="pdf.js"></script>
 <script>
 (function(){
   var KEY='davica-partner-agreement-v1';
@@ -293,27 +296,31 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
     $$('.pad').forEach(function(b){var n=b.getAttribute('data-sig');});
     window.print();
   });
+  function us(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?m[2]+'/'+m[3]+'/'+m[1]:(d||'')}
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function collect(){
+    var sel={};['A','B','C','D','E','F'].forEach(function(k){sel[k]=!!state['svc_'+k]});
+    ['soc_fb','soc_ig','soc_tt'].forEach(function(k){sel[k]=!!state[k]});
+    var all=$$('main > .clause').map(txt);
+    function find(p){return all.filter(function(t){return t.indexOf(p)===0})}
+    var sg=sigs.agreement,sig=state.sig_agreement||(sg.has()?sg.el.toDataURL():''),ratio=.4;
+    if(sg&&sg.el&&sg.el.width)ratio=sg.el.height/sg.el.width;
+    return {sel:sel,date:us(state.date),company:state.company,address:state.address,contact:state.contact,email:state.email,phone:state.phone,
+      additional:state.additional,offer:state.offer,notes:state.notes,signature:sig,sigRatio:Math.min(ratio,.5),sigDate:us(state.sig_date_1),
+      clauses:{s1:find('1.'),s2:find('2.'),s31:find('3.1.')[0],s32:find('3.2.')[0],s4:find('4.'),s5:find('5.'),s6:find('6.')}};
+  }
   $('#save').addEventListener('click',function(){
-    var m=missing();
-    var root=document.documentElement.cloneNode(true);
-    root.querySelectorAll('script,.noprint,link[rel=preconnect]').forEach(function(n){n.remove()});
-    var body=root.querySelector('body');body.classList.add('snapshot');
-    var live=$$('input,textarea'),copy=Array.prototype.slice.call(root.querySelectorAll('input,textarea'));
-    copy.forEach(function(c,i){var l=live[i];
-      if(c.type==='checkbox'){if(l.checked)c.setAttribute('checked','');else c.removeAttribute('checked');c.setAttribute('disabled','')}
-      else if(c.tagName==='TEXTAREA'){c.textContent=l.value;c.setAttribute('readonly','')}
-      else{c.setAttribute('value',l.value);c.setAttribute('readonly','')}});
-    var liveSel=$$('.opt input');root.querySelectorAll('.opt').forEach(function(o,i){});
-    root.querySelectorAll('.pad').forEach(function(p){
-      var n=p.getAttribute('data-sig'),c=p.querySelector('canvas'),d=state['sig_'+n]||(sigs[n].has()?sigs[n].el.toDataURL():'');
-      if(d){var img=document.createElement('img');img.src=d;img.alt='Signature';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain';c.replaceWith(img)}
-    });
-    var name=(state.company||'partner').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'partner';
-    var html='<!doctype html>\n'+root.outerHTML;
-    var file=new File([html],'davica-agreement-'+name+'-'+iso+'.html',{type:'text/html'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
-    say('Saved: '+file.name+'. Look in your Downloads or Files app.'+(m.length?' Tip: it has no '+m.join(' or ')+' yet.':''));
+    var m=missing(),btn=this;
+    if(!window.jspdf||!window.DAVICA_BUILD_PDF){say('The PDF tool did not load. Check your connection and try again.');return}
+    btn.disabled=true;say('Making your PDF…');
+    window.DAVICA_BUILD_PDF(collect()).then(function(doc){
+      var name=(state.company||'Business').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'Business';
+      var file='Agreement_'+name+'_'+(state.sig_date_1||iso)+'.pdf';
+      var blob=doc.output('blob');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+      say('Saved: '+file+'. Look in your Downloads or Files app.'+(m.length?' Tip: it has no '+m.join(' or ')+' yet.':''));
+    }).catch(function(e){say('Sorry, the PDF could not be made. '+(e&&e.message||''))}).then(function(){btn.disabled=false});
   });
 })();
 </script>
