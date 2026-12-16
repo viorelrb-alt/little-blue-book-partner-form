@@ -1,6 +1,7 @@
 /* Builds the filled-in Partner Merchant Agreement as a real 2-page PDF, in the browser.
    Needs jsPDF (jspdf.umd.min.js) and fonts.js. Nothing leaves the device. */
 (function () {
+  window.DAVICA_PDF_VERSION = '20261216c';
   var TEAL = [27, 66, 66], INK = [34, 34, 34], MUT = [105, 105, 105], LINE = [160, 160, 160],
       FILL = [26, 52, 120], OK = [27, 110, 60], TINT = [234, 242, 241], WHITE = [255, 255, 255];
   var W = 630, H = 810, MX = 38, CW = W - 2 * MX, BOTTOM = H - 46;
@@ -21,7 +22,7 @@
   }
 
   window.DAVICA_BUILD_PDF = function (d) {
-    return loadImage('logo.png').then(function (logo) {
+    return loadImage('logo.png?v=20261216c').then(function (logo) {
       var k = 1, doc;
       for (;;) {
         doc = build(d, logo, k);
@@ -198,13 +199,13 @@
     ruled(d.notes, 1, 3);
 
     // signatures
-    need(S(190)); y += S(8);
+    need(S(215)); y += S(8);
     var sigW = CW - 140;
     font('normal', 8.2, INK); doc.text('Client – Authorized Representative Signature:', MX, y);
     doc.text('Date:', MX + sigW + 18, y);
-    var sigH = S(40);
+    var sigH = S(54);
     if (d.signature) {
-      try { var sw2 = Math.min(150, sigH / d.sigRatio); doc.addImage(d.signature, 'PNG', MX + 4, y + 3, sw2, sw2 * d.sigRatio); } catch (e) {}
+      try { var sw2 = Math.min(210, sigH / d.sigRatio); doc.addImage(d.signature, 'PNG', MX + 4, y + 3, sw2, sw2 * d.sigRatio); } catch (e) {}
     }
     y += sigH + S(8); draw(TEAL); doc.setLineWidth(1);
     doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
@@ -213,7 +214,7 @@
     font('normal', 8.2, INK); doc.text('DaVica Media & Publishing – Authorized Representative Signature:', MX, y);
     doc.text('Date:', MX + sigW + 18, y);
     if (d.dvSig) {
-      try { var dw = Math.min(150, sigH / d.dvRatio); doc.addImage(d.dvSig, 'PNG', MX + 4, y + 3, dw, dw * d.dvRatio); } catch (e) {}
+      try { var dw = Math.min(210, sigH / d.dvRatio); doc.addImage(d.dvSig, 'PNG', MX + 4, y + 3, dw, dw * d.dvRatio); } catch (e) {}
     }
     y += sigH + S(8); draw(TEAL); doc.line(MX, y, MX + sigW, y); doc.line(MX + sigW + 18, y, MX + CW, y);
     font('normal', 9, FILL); doc.text(d.dvDate || '', MX + sigW + 22, y - 3);
