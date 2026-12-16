@@ -81,7 +81,9 @@ label.opt:has(input:checked) .pick{background:var(--accent);color:var(--on-accen
 @media (max-width:560px){label.opt{flex-wrap:wrap}label.opt .txt{flex-basis:calc(100% - 50px)}label.opt .pick{width:100%;margin-top:4px}}
 label.opt .st{display:none;flex:0 0 auto;font-weight:700;font-size:.95rem;align-self:center}
 .opts.soc{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
-.opts.soc label.opt{min-height:0}
+.opts.soc label.opt{min-height:0;flex-wrap:wrap}
+.opts.soc label.opt .txt{flex:1 1 calc(100% - 50px)}
+.opts.soc label.opt .pick{width:100%;min-width:0;margin-top:4px}
 /* signature */
 .sig{margin:14px 0}
 .sig>span{display:block;font-weight:600;margin-bottom:6px}
