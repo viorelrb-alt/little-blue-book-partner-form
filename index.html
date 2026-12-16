@@ -77,18 +77,9 @@ label.opt:has(input:checked) .box{background:var(--accent)}
 label.opt:has(input:checked) .box::after{opacity:1}
 label.opt:has(input:checked) .pick{background:var(--accent);color:var(--on-accent)}
 @media (max-width:560px){label.opt{flex-wrap:wrap}label.opt .txt{flex-basis:calc(100% - 50px)}label.opt .pick{width:100%;margin-top:4px}}
+label.opt .st{display:none;flex:0 0 auto;font-weight:700;font-size:.95rem;align-self:center}
 .opts.soc{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 .opts.soc label.opt{min-height:0}
-/* fees */
-.fees{display:grid;gap:10px}
-.fee{display:grid;grid-template-columns:1fr minmax(0,150px);gap:10px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.fee:last-child{border:0}
-.fee .state{font-size:.9rem;font-weight:700}
-.fee .state.on{color:var(--success)}
-.fee .state.off{color:var(--muted);font-weight:400}
-.money{display:flex;align-items:center;gap:6px}
-.money input{min-width:0}
-@media (max-width:420px){.fee{grid-template-columns:1fr}}
 /* signature */
 .sig{margin:14px 0}
 .sig>span{display:block;font-weight:600;margin-bottom:6px}
@@ -118,6 +109,9 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   h2{break-after:avoid;margin-top:18pt}
   .part2{break-before:page}
   label.opt{break-inside:avoid;box-shadow:none!important}
+  label.opt .st{display:block!important;flex:0 0 100%;margin-top:4px;color:#444}
+  label.opt.sel .st{color:#1d6b34}
+  label.opt.sel{border-color:#1d6b34!important;border-width:2px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   input,textarea{border-color:#888;min-height:0;padding:4px 6px}
   textarea{resize:none}
@@ -168,8 +162,8 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 <p class="clause">1.2. The Client agrees to create and honor a limited-time offer to be published by Agency as part of a retail Value Book for purchase, available through Agency and its representatives.</p>
 <p class="clause">1.3. If Client is unable to honor promotional offer, they agree to provide a comparable alternative.</p>
 
-<h2>2. Fee Schedule</h2>
-<p class="clause">2.1. Client shall pay Agency for Services as outlined in Section 4 (Fee Clarification).</p>
+<h2>2. Fees</h2>
+<p class="clause">2.1. Services A and B are provided at no cost to Client. Any fee for an optional service is agreed in writing between Client and Agency before the work begins.</p>
 <p class="clause">2.2. Agency will invoice Client monthly, and Client agrees to pay all undisputed amounts within 30 days of receipt of invoice.</p>
 
 <h2>3. Services Description</h2>
@@ -180,7 +174,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   <li><span class="tag inc">B</span><span><b>Included Service B:</b> Digital / social promotions (posts, tags, listing and mentions) on Agency social media</span></li>
  </ul>
 </div>
-<p class="clause">3.2. Optional services. Only if Client requests them, the Agency will also provide the following services, at the fees outlined in Section 4. You choose them in the Services Request Form below.</p>
+<p class="clause">3.2. Optional services. Only if Client requests them, the Agency will also provide the following services, at a fee agreed in advance. You choose them in the Services Request Form below.</p>
 <div class="panel">
  <ul class="svc">
   <li><span class="tag">C</span><span><b>Service C:</b> Google / Apple Business Profile Creation and Verification</span></li>
@@ -191,39 +185,15 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
  <label class="field" style="margin-top:16px"><span>Additional services</span><textarea data-key="additional" rows="3"></textarea></label>
 </div>
 
-<h2>4. Fee Clarification</h2>
-<p class="clause">4.1. Fees for Services are as follows:</p>
-<div class="panel paper">
- <h3>Included services <span class="muted">(no cost to Client)</span></h3>
- <div class="fees" style="margin-bottom:14px">
-  <div class="fee"><span><span class="tag inc">A</span> Service A</span><span class="state on">Included, no charge</span></div>
-  <div class="fee"><span><span class="tag inc">B</span> Service B</span><span class="state on">Included, no charge</span></div>
- </div>
- <h3>Optional services <span class="muted">(only if requested)</span></h3>
- <p class="muted">The Agency fills in the fee. A service is marked “Requested” when you choose it in the form below.</p>
- <div class="fees">
-  <div class="fee"><span><span class="tag">C</span> Service C</span><span><span class="state off" data-state="C">Not requested</span></span>
-   <label class="money" style="grid-column:1/-1"><span class="muted">Fee</span><span>$</span><input type="text" inputmode="decimal" data-key="fee_C" aria-label="Fee for Service C in dollars"></label></div>
-  <div class="fee"><span><span class="tag">D</span> Service D</span><span><span class="state off" data-state="D">Not requested</span></span>
-   <label class="money" style="grid-column:1/-1"><span class="muted">Fee</span><span>$</span><input type="text" inputmode="decimal" data-key="fee_D" aria-label="Fee for Service D in dollars"></label></div>
-  <div class="fee"><span><span class="tag">E</span> Service E</span><span><span class="state off" data-state="E">Not requested</span></span>
-   <label class="money" style="grid-column:1/-1"><span class="muted">Fee</span><span>$</span><input type="text" inputmode="decimal" data-key="fee_E" aria-label="Fee for Service E in dollars"></label></div>
-  <div class="fee"><span><span class="tag">F</span> Service F</span><span><span class="state off" data-state="F">Not requested</span></span>
-   <label class="money" style="grid-column:1/-1"><span class="muted">Fee</span><span>$</span><input type="text" inputmode="decimal" data-key="fee_F" aria-label="Fee for Service F in dollars"></label></div>
-  <div class="fee"><span><b>Additional services</b></span><span></span>
-   <label class="money" style="grid-column:1/-1"><span class="muted">Fee</span><span>$</span><input type="text" inputmode="decimal" data-key="fee_add" aria-label="Fee for additional services in dollars"></label></div>
- </div>
-</div>
+<h2>4. Exclusivity</h2>
+<p class="clause">4.1. Client agrees that limited-time promotional offer is reserved exclusively for Value Book published and distributed by Agency and will not be offered elsewhere during time of book validity.</p>
 
-<h2>5. Exclusivity</h2>
-<p class="clause">5.1. Client agrees that limited-time promotional offer is reserved exclusively for Value Book published and distributed by Agency and will not be offered elsewhere during time of book validity.</p>
+<h2>5. Permission to Use Business Materials</h2>
+<p class="clause">5.1. Client gives Agency permission to display Client’s business name, logo, photos, and public social media posts in the Value Book, on Agency websites, and on Agency social media during the term of this AGREEMENT.</p>
+<p class="clause">5.2. Client confirms that it has the right to share these materials.</p>
 
-<h2>6. Permission to Use Business Materials</h2>
-<p class="clause">6.1. Client gives Agency permission to display Client’s business name, logo, photos, and public social media posts in the Value Book, on Agency websites, and on Agency social media during the term of this AGREEMENT.</p>
-<p class="clause">6.2. Client confirms that it has the right to share these materials.</p>
-
-<h2>7. Term and termination</h2>
-<p class="clause">7.1. The AGREEMENT will start on the effective date and continue until terminated date as agreed upon by both Parties.</p>
+<h2>6. Term and termination</h2>
+<p class="clause">6.1. The AGREEMENT will start on the effective date and continue until terminated date as agreed upon by both Parties.</p>
 
 <div class="panel paper">
  <div class="sig"><span>Client – Authorized Representative Signature</span>
@@ -236,31 +206,30 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 
 <section class="part2">
 <h2 id="form" style="margin-top:44px">Partner Company Services Request Form</h2>
-<p>Thank you for partnering with us! Services A and B are included for every partner. Select any optional services your company would like to receive. Tap a card or its button.</p>
+<p>Thank you for partnering with us! Select every service your company wants to use. Services A and B are free. Tap a card or its button. Your choices show clearly on the saved or printed copy.</p>
 
-<h3 style="margin-top:20px">Included for every partner <span class="muted">(no cost, nothing to select)</span></h3>
-<div class="panel incl">
- <ul class="svc">
-  <li><span class="tag inc">A</span><span><b>Printed Page in the Book</b><br><span class="muted">A full page for your business in the Little Blue Book, published, sold and distributed by DaVica Media &amp; Publishing.</span></span></li>
-  <li><span class="tag inc">B</span><span><b>Social Media Promotion</b><br><span class="muted">Posts, tags, listings and mentions of your business on our social media.</span></span></li>
- </ul>
+<h3 style="margin-top:20px">Included services <span class="muted">(no cost)</span></h3>
+<p>Select the included services you want to use. Leave a service unselected if you do not want it.</p>
+<div class="opts" role="group" aria-label="Included services">
+ <label class="opt"><input type="checkbox" data-key="svc_A" data-svc="A"><span class="box" aria-hidden="true"></span><span class="txt"><b>A &nbsp;Printed Page in the Book</b><small>A full page for your business in the Little Blue Book, published, sold and distributed by DaVica Media &amp; Publishing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_B" data-svc="B"><span class="box" aria-hidden="true"></span><span class="txt"><b>B &nbsp;Social Media Promotion</b><small>Posts, tags, listings and mentions of your business on our social media. Do not want us involved in social media? Leave this unselected.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
 </div>
 
 <h3 style="margin-top:24px">Optional services: online optimization for business profile</h3>
 <p>Only if you want them. Select the options you would like us to set up or optimize for your business:</p>
 <div class="opts" role="group" aria-label="Optional services">
- <label class="opt"><input type="checkbox" data-key="svc_C" data-svc="C"><span class="box" aria-hidden="true"></span><span class="txt"><b>C &nbsp;Google/Apple Business Profile Creation &amp; Verification</b><small>Set up a dedicated Google/Apple Business account to make your business visible on Google/Apple Maps and Search. If you do not have a profile yet, we create one for you.</small></span><span class="pick" aria-hidden="true"></span></label>
- <label class="opt"><input type="checkbox" data-key="svc_D" data-svc="D"><span class="box" aria-hidden="true"></span><span class="txt"><b>D &nbsp;Menu / Services List Integration</b><small>Add your product catalog, service list, or menu items directly to your Google/Apple Business Profile.</small></span><span class="pick" aria-hidden="true"></span></label>
- <label class="opt"><input type="checkbox" data-key="svc_E" data-svc="E"><span class="box" aria-hidden="true"></span><span class="txt"><b>E &nbsp;Google/Apple Maps Direct Navigation QR Code</b><small>Generate a custom QR code that directs customers straight to your location on Google/Apple Maps.</small></span><span class="pick" aria-hidden="true"></span></label>
- <label class="opt"><input type="checkbox" data-key="svc_F" data-svc="F"><span class="box" aria-hidden="true"></span><span class="txt"><b>F &nbsp;Google Review Request QR Code</b><small>Generate a QR code that takes customers straight to the review page of your Google Maps business listing.</small></span><span class="pick" aria-hidden="true"></span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_C" data-svc="C"><span class="box" aria-hidden="true"></span><span class="txt"><b>C &nbsp;Google/Apple Business Profile Creation &amp; Verification</b><small>Set up a dedicated Google/Apple Business account to make your business visible on Google/Apple Maps and Search. If you do not have a profile yet, we create one for you.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_D" data-svc="D"><span class="box" aria-hidden="true"></span><span class="txt"><b>D &nbsp;Menu / Services List Integration</b><small>Add your product catalog, service list, or menu items directly to your Google/Apple Business Profile.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_E" data-svc="E"><span class="box" aria-hidden="true"></span><span class="txt"><b>E &nbsp;Google/Apple Maps Direct Navigation QR Code</b><small>Generate a custom QR code that directs customers straight to your location on Google/Apple Maps.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_F" data-svc="F"><span class="box" aria-hidden="true"></span><span class="txt"><b>F &nbsp;Google Review Request QR Code</b><small>Generate a QR code that takes customers straight to the review page of your Google Maps business listing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
 </div>
 
 <h3 style="margin-top:24px">Social media presence <span class="muted">(optional)</span></h3>
 <p>Select the social media channels you would like us to set up for your business:</p>
 <div class="opts soc" role="group" aria-label="Social media channels">
- <label class="opt"><input type="checkbox" data-key="soc_fb"><span class="box" aria-hidden="true"></span><span class="txt"><b>Facebook Page</b></span><span class="pick" aria-hidden="true"></span></label>
- <label class="opt"><input type="checkbox" data-key="soc_ig"><span class="box" aria-hidden="true"></span><span class="txt"><b>Instagram Account</b></span><span class="pick" aria-hidden="true"></span></label>
- <label class="opt"><input type="checkbox" data-key="soc_tt"><span class="box" aria-hidden="true"></span><span class="txt"><b>TikTok Account</b></span><span class="pick" aria-hidden="true"></span></label>
+ <label class="opt"><input type="checkbox" data-key="soc_fb"><span class="box" aria-hidden="true"></span><span class="txt"><b>Facebook Page</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="soc_ig"><span class="box" aria-hidden="true"></span><span class="txt"><b>Instagram Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="soc_tt"><span class="box" aria-hidden="true"></span><span class="txt"><b>TikTok Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
 </div>
 
 <h3 style="margin-top:24px">Promotional offer</h3>
@@ -295,12 +264,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   var sigs={};
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   function updateServices(){
-    ['C','D','E','F'].forEach(function(k){
-      var on=!!state['svc_'+k],el=$('[data-state="'+k+'"]');
-      el.textContent=on?'Requested':'Not requested';el.className='state '+(on?'on':'off');
-      var cb=$('[data-svc="'+k+'"]');cb.closest('label').querySelector('.pick').textContent=on?'Selected ✓':'Select';
-    });
-    $$('.opt input').forEach(function(i){i.closest('label').querySelector('.pick').textContent=i.checked?'Selected ✓':'Select'});
+    $$('.opt input').forEach(function(i){var l=i.closest('label');l.querySelector('.pick').textContent=i.checked?'Selected ✓':'Select';l.querySelector('.st').textContent=i.checked?'☑ Selected':'☐ Not selected';l.classList.toggle('sel',i.checked)});
   }
   $$('[data-key]').forEach(function(el){
     var k=el.getAttribute('data-key');
