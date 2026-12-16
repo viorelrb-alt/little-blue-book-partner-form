@@ -53,6 +53,7 @@ input[type=text],input[type=email],input[type=tel],input[type=date],textarea{
   width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--field-bg);border:1px solid var(--field-line);
   border-radius:6px;padding:11px 12px;min-height:46px}
 textarea{min-height:96px;resize:vertical}
+input[aria-invalid=true]{border-color:#c0392b!important;box-shadow:0 0 0 2px rgba(192,57,43,.35)}
 input:focus-visible,textarea:focus-visible,button:focus-visible,label.opt:focus-within{outline:3px solid var(--ring);outline-offset:2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media (max-width:560px){.row2{grid-template-columns:1fr}.panel{padding:16px}.logo{width:96px}}
@@ -153,7 +154,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 <h2>Your business</h2>
 <div class="panel paper">
  <p>This Agreement is made between the Client below and DaVica Media &amp; Publishing (“Agency”).</p>
- <label class="field"><span>Agreement date</span><input type="date" id="date" data-key="date"></label>
+ <label class="field"><span>Agreement date</span><input type="text" inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" autocomplete="off" data-date id="date" data-key="date"></label>
  <label class="field"><span>Company name (“Client”)</span><input type="text" data-key="company" data-bind="company" autocomplete="organization"></label>
  <label class="field"><span>Business physical address (for location mapping)</span><input type="text" data-key="address" data-bind="address" autocomplete="street-address"></label>
  <label class="field"><span>Contact person name &amp; title</span><input type="text" data-key="contact" autocomplete="name"></label>
@@ -217,11 +218,11 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
  <div class="sig"><span>Client – Authorized Representative Signature</span>
   <div class="pad" data-sig="agreement"><canvas></canvas><div class="hint">Sign here with your finger</div></div>
   <button type="button" class="btn light small noprint" data-clear="agreement" style="margin-top:8px">Clear signature</button></div>
- <label class="field"><span>Date</span><input type="date" data-key="sig_date_1" data-today></label>
+ <label class="field"><span>Date</span><input type="text" inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" autocomplete="off" data-date data-key="sig_date_1" data-today></label>
  <div class="sig" style="margin-top:22px"><span>DaVica Media &amp; Publishing – Authorized Representative Signature</span>
   <div class="pad" data-sig="davica"><canvas></canvas><div class="hint">DaVica signs here with a finger</div></div>
   <button type="button" class="btn light small noprint" data-clear="davica" style="margin-top:8px">Clear signature</button></div>
- <label class="field"><span>Date</span><input type="date" data-key="sig_date_dv" data-today></label>
+ <label class="field"><span>Date</span><input type="text" inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" autocomplete="off" data-date data-key="sig_date_dv" data-today></label>
 </div>
 
 <h2 class="noprint">Save your copy</h2>
@@ -242,7 +243,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   var KEY='davica-partner-agreement-v1';
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var today=new Date(),pad2=function(n){return (n<10?'0':'')+n};
-  var iso=today.getFullYear()+'-'+pad2(today.getMonth()+1)+'-'+pad2(today.getDate());
+  var iso=pad2(today.getMonth()+1)+'/'+pad2(today.getDate())+'/'+today.getFullYear();
+  function validDate(v){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v||'');if(!m)return false;var mo=+m[1],d=+m[2],y=+m[3],t=new Date(y,mo-1,d);return y>=2000&&y<=2100&&t.getMonth()===mo-1&&t.getDate()===d}
+  function maskDate(v){var d=v.replace(/\D/g,'').slice(0,8),o=d.slice(0,2);if(d.length>2)o+='/'+d.slice(2,4);if(d.length>4)o+='/'+d.slice(4);return o}
+  function toIso(v){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v||'');return m?m[3]+'-'+m[1]+'-'+m[2]:''}
   var state={};try{state=JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){}
   var sigs={};
   function persist(){try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
@@ -258,7 +262,8 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
       el.addEventListener('change',function(){state[k]=el.checked;persist();updateServices()});
     }else{
       if(state[k]!=null)el.value=state[k];
-      else if(el.type==='date'&&(el.id==='date'||el.hasAttribute('data-today'))){el.value=iso;state[k]=iso}
+      else if(el.hasAttribute('data-date')&&(el.id==='date'||el.hasAttribute('data-today'))){el.value=iso;state[k]=iso}
+      if(el.hasAttribute('data-date')){el.addEventListener('input',function(){var v=maskDate(el.value);if(v!==el.value)el.value=v;el.removeAttribute('aria-invalid')});el.addEventListener('blur',function(){if(el.value&&!validDate(el.value))el.setAttribute('aria-invalid','true')})}
       el.addEventListener('input',function(){
         state[k]=el.value;persist();
         var b=el.getAttribute('data-bind');
@@ -296,6 +301,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   function missing(){
     var m=[];if(!state.company)m.push('company name');
     if(!sigs.agreement.has())m.push('signature');
+    ['date','sig_date_1','sig_date_dv'].forEach(function(k){if(state[k]&&!validDate(state[k]))m.push('date in MM/DD/YYYY format')});
     return m;
   }
   $('#print').addEventListener('click',function(){
@@ -326,7 +332,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
     btn.disabled=true;say('Making your PDF…');
     window.DAVICA_BUILD_PDF(collect()).then(function(doc){
       var name=(state.company||'Business').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'Business';
-      var file='Agreement_'+name+'_'+(state.sig_date_1||iso)+'.pdf';
+      var file='Agreement_'+name+'_'+(toIso(state.sig_date_1)||toIso(iso))+'.pdf';
       var blob=doc.output('blob');
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();
       setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
