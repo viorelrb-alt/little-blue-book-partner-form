@@ -137,7 +137,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   <ol class="steps noprint">
    <li>Fill in your business details.</li>
    <li>Read the agreement.</li>
-   <li>Choose your services.</li>
+   <li>Choose your services as you read.</li>
    <li>Sign, then save or print.</li>
   </ol>
   <p class="muted noprint" style="margin-top:14px">Your entries stay on this device. Nothing is sent anywhere.</p>
@@ -160,7 +160,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 </div>
 
 <h2>1. Agreement</h2>
-<p class="clause">1.1. The Agency agrees to provide services as detailed in Section 3 (‘Services Description’) and as specified on ‘Services Request Form’.</p>
+<p class="clause">1.1. The Agency agrees to provide services as detailed in Section 3 (‘Services Description’) and as selected by Client in Section 3.</p>
 <p class="clause">1.2. The Client agrees to create and honor a limited-time offer to be published by Agency as part of a retail Value Book for purchase, available through Agency and its representatives.</p>
 <p class="clause">1.3. If Client is unable to honor promotional offer, they agree to provide a comparable alternative.</p>
 
@@ -170,20 +170,26 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 
 <h2>3. Services Description</h2>
 <p class="clause">3.1. Included services. The Agency will provide the following services to every Client, at no cost to Client:</p>
-<div class="panel incl">
- <ul class="svc">
-  <li><span class="tag inc">A</span><span><b>Included Service A:</b> Printed page in book to be published, sold and distributed by Agency</span></li>
-  <li><span class="tag inc">B</span><span><b>Included Service B:</b> Digital / social promotions (posts, tags, listing and mentions) on Agency social media</span></li>
- </ul>
+<p class="muted">Tap a card to select it. Leave a service unselected if you do not want it.</p>
+<div class="opts" role="group" aria-label="Included services">
+ <label class="opt"><input type="checkbox" data-key="svc_A" data-svc="A"><span class="box" aria-hidden="true"></span><span class="txt"><b>A &nbsp;Printed Page in the Book</b><small>A full page for your business in the Little Blue Book, published, sold and distributed by DaVica Media &amp; Publishing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_B" data-svc="B"><span class="box" aria-hidden="true"></span><span class="txt"><b>B &nbsp;Social Media Promotion</b><small>Posts, tags, listings and mentions of your business on our social media. Do not want us involved in social media? Leave this unselected.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
 </div>
-<p class="clause">3.2. Optional services. Only if Client requests them, the Agency will also provide the following services, at a fee agreed in advance. You choose them in the Services Request Form below.</p>
+<p class="clause">3.2. Optional services. Only if Client requests them, the Agency will also provide the following services, at a fee agreed in advance. Select the ones you want below.</p>
+<div class="opts" role="group" aria-label="Optional services">
+ <label class="opt"><input type="checkbox" data-key="svc_C" data-svc="C"><span class="box" aria-hidden="true"></span><span class="txt"><b>C &nbsp;Google/Apple Business Profile Creation &amp; Verification</b><small>Set up a dedicated Google/Apple Business account to make your business visible on Google/Apple Maps and Search. If you do not have a profile yet, we create one for you.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_D" data-svc="D"><span class="box" aria-hidden="true"></span><span class="txt"><b>D &nbsp;Menu / Services List Integration</b><small>Add your product catalog, service list, or menu items directly to your Google/Apple Business Profile.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_E" data-svc="E"><span class="box" aria-hidden="true"></span><span class="txt"><b>E &nbsp;Google/Apple Maps Direct Navigation QR Code</b><small>Generate a custom QR code that directs customers straight to your location on Google/Apple Maps.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="svc_F" data-svc="F"><span class="box" aria-hidden="true"></span><span class="txt"><b>F &nbsp;Google Review Request QR Code</b><small>Generate a QR code that takes customers straight to the review page of your Google Maps business listing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+</div>
+<h3 style="margin-top:20px">Social media presence <span class="muted">(optional)</span></h3>
+<p>Select the social media channels you would like us to set up for your business:</p>
+<div class="opts soc" role="group" aria-label="Social media channels">
+ <label class="opt"><input type="checkbox" data-key="soc_fb"><span class="box" aria-hidden="true"></span><span class="txt"><b>Facebook Page</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="soc_ig"><span class="box" aria-hidden="true"></span><span class="txt"><b>Instagram Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+ <label class="opt"><input type="checkbox" data-key="soc_tt"><span class="box" aria-hidden="true"></span><span class="txt"><b>TikTok Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
+</div>
 <div class="panel">
- <ul class="svc">
-  <li><span class="tag">C</span><span><b>Service C:</b> Google / Apple Business Profile Creation and Verification</span></li>
-  <li><span class="tag">D</span><span><b>Service D:</b> Menu / Services List Integration</span></li>
-  <li><span class="tag">E</span><span><b>Service E:</b> Google / Apple Maps Direct Navigation QR Code</span></li>
-  <li><span class="tag">F</span><span><b>Service F:</b> Google Review Request QR Code</span></li>
- </ul>
  <label class="field" style="margin-top:16px"><span>Additional services</span><textarea data-key="additional" rows="3"></textarea></label>
 </div>
 
@@ -197,6 +203,12 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 <h2>6. Term and termination</h2>
 <p class="clause">6.1. The AGREEMENT will start on the effective date and continue until terminated date as agreed upon by both Parties.</p>
 
+<h2>Your offer and notes</h2>
+<p class="clause">Promotional offer</p>
+<label class="field"><span class="muted">Describe the offer you will honor in the book.</span><textarea data-key="offer" rows="4"></textarea></label>
+<label class="field"><span class="muted">Additional notes or requests (optional)</span><textarea data-key="notes" rows="3"></textarea></label>
+
+
 <div class="panel paper">
  <div class="sig"><span>Client – Authorized Representative Signature</span>
   <div class="pad" data-sig="agreement"><canvas></canvas><div class="hint">Sign here with your finger</div></div>
@@ -205,46 +217,6 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
  <div class="sig"><span>DaVica Media &amp; Publishing – Authorized Representative Signature</span>
   <div class="davica">DaVica Media &amp; Publishing signs after receiving this form.</div></div>
 </div>
-
-<section class="part2">
-<h2 id="form" style="margin-top:44px">Partner Company Services Request Form</h2>
-<p>Thank you for partnering with us! Select every service your company wants to use. Services A and B are free. Tap a card or its button. Your choices show clearly on the saved or printed copy.</p>
-
-<h3 style="margin-top:20px">Included services <span class="muted">(no cost)</span></h3>
-<p>Select the included services you want to use. Leave a service unselected if you do not want it.</p>
-<div class="opts" role="group" aria-label="Included services">
- <label class="opt"><input type="checkbox" data-key="svc_A" data-svc="A"><span class="box" aria-hidden="true"></span><span class="txt"><b>A &nbsp;Printed Page in the Book</b><small>A full page for your business in the Little Blue Book, published, sold and distributed by DaVica Media &amp; Publishing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="svc_B" data-svc="B"><span class="box" aria-hidden="true"></span><span class="txt"><b>B &nbsp;Social Media Promotion</b><small>Posts, tags, listings and mentions of your business on our social media. Do not want us involved in social media? Leave this unselected.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
-</div>
-
-<h3 style="margin-top:24px">Optional services: online optimization for business profile</h3>
-<p>Only if you want them. Select the options you would like us to set up or optimize for your business:</p>
-<div class="opts" role="group" aria-label="Optional services">
- <label class="opt"><input type="checkbox" data-key="svc_C" data-svc="C"><span class="box" aria-hidden="true"></span><span class="txt"><b>C &nbsp;Google/Apple Business Profile Creation &amp; Verification</b><small>Set up a dedicated Google/Apple Business account to make your business visible on Google/Apple Maps and Search. If you do not have a profile yet, we create one for you.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="svc_D" data-svc="D"><span class="box" aria-hidden="true"></span><span class="txt"><b>D &nbsp;Menu / Services List Integration</b><small>Add your product catalog, service list, or menu items directly to your Google/Apple Business Profile.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="svc_E" data-svc="E"><span class="box" aria-hidden="true"></span><span class="txt"><b>E &nbsp;Google/Apple Maps Direct Navigation QR Code</b><small>Generate a custom QR code that directs customers straight to your location on Google/Apple Maps.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="svc_F" data-svc="F"><span class="box" aria-hidden="true"></span><span class="txt"><b>F &nbsp;Google Review Request QR Code</b><small>Generate a QR code that takes customers straight to the review page of your Google Maps business listing.</small></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
-</div>
-
-<h3 style="margin-top:24px">Social media presence <span class="muted">(optional)</span></h3>
-<p>Select the social media channels you would like us to set up for your business:</p>
-<div class="opts soc" role="group" aria-label="Social media channels">
- <label class="opt"><input type="checkbox" data-key="soc_fb"><span class="box" aria-hidden="true"></span><span class="txt"><b>Facebook Page</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="soc_ig"><span class="box" aria-hidden="true"></span><span class="txt"><b>Instagram Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
- <label class="opt"><input type="checkbox" data-key="soc_tt"><span class="box" aria-hidden="true"></span><span class="txt"><b>TikTok Account</b></span><span class="pick" aria-hidden="true"></span><span class="st" aria-hidden="true">☐ Not selected</span></label>
-</div>
-
-<h3 style="margin-top:24px">Promotional offer</h3>
-<label class="field"><span class="muted">Describe the offer you will honor in the book.</span><textarea data-key="offer" rows="4"></textarea></label>
-<label class="field"><span class="muted">Additional notes or requests (optional)</span><textarea data-key="notes" rows="3"></textarea></label>
-
-<div class="panel paper">
- <div class="sig"><span>Authorized Representative Signature</span>
-  <div class="pad" data-sig="form"><canvas></canvas><div class="hint">Sign here with your finger</div></div>
-  <button type="button" class="btn light small noprint" data-clear="form" style="margin-top:8px">Clear signature</button></div>
- <label class="field"><span>Date</span><input type="date" data-key="sig_date_2" data-today></label>
-</div>
-</section>
 
 <h2 class="noprint">Save your copy</h2>
 <div class="actions noprint">
@@ -312,7 +284,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   function say(m){status.textContent=m}
   function missing(){
     var m=[];if(!state.company)m.push('company name');
-    if(!sigs.agreement.has()||!sigs.form.has())m.push('signature');
+    if(!sigs.agreement.has())m.push('signature');
     return m;
   }
   $('#print').addEventListener('click',function(){
