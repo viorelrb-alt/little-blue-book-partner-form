@@ -261,6 +261,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
       el.checked=!!state[k];
       el.addEventListener('change',function(){state[k]=el.checked;persist();updateServices()});
     }else{
+      if(state[k]!=null&&el.hasAttribute('data-date')){var mi=/^(\d{4})-(\d{2})-(\d{2})$/.exec(state[k]);if(mi)state[k]=mi[2]+'/'+mi[3]+'/'+mi[1]}
       if(state[k]!=null)el.value=state[k];
       else if(el.hasAttribute('data-date')&&(el.id==='date'||el.hasAttribute('data-today'))){el.value=iso;state[k]=iso}
       if(el.hasAttribute('data-date')){el.addEventListener('input',function(){var v=maskDate(el.value);if(v!==el.value)el.value=v;el.removeAttribute('aria-invalid')});el.addEventListener('blur',function(){if(el.value&&!validDate(el.value))el.setAttribute('aria-invalid','true')})}
