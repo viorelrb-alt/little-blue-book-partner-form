@@ -140,7 +140,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
    <li>Choose your services as you read.</li>
    <li>Sign, then save or print.</li>
   </ol>
-  <p class="muted noprint" style="margin-top:14px">Your entries stay on this device. Nothing is sent anywhere.</p>
+  <p class="muted noprint" style="margin-top:14px">Your entries stay on this device and are cleared when you save or close the tab. Nothing is sent anywhere.</p>
  </div>
 </header>
 
@@ -222,9 +222,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 <div class="actions noprint">
  <button type="button" class="btn" id="save">Save PDF to phone</button>
  <button type="button" class="btn light" id="print">Print / save as PDF</button>
+ <button type="button" class="btn light" id="reset">Start a new form</button>
 </div>
 <p id="status" class="noprint" role="status" aria-live="polite"></p>
-<p class="muted noprint"><b>Save PDF to phone</b> downloads your filled-in agreement as a PDF file. <b>Print / save as PDF</b> opens your print dialog. Choose “Save as PDF” there.</p>
+<p class="muted noprint"><b>Save PDF to phone</b> downloads your filled-in agreement as a PDF file and clears the form data from this device. <b>Start a new form</b> erases everything. <b>Print / save as PDF</b> opens your print dialog. Choose “Save as PDF” there.</p>
 </main>
 <footer><div class="wrap">DaVica Media &amp; Publishing</div></footer>
 
@@ -237,9 +238,11 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var today=new Date(),pad2=function(n){return (n<10?'0':'')+n};
   var iso=today.getFullYear()+'-'+pad2(today.getMonth()+1)+'-'+pad2(today.getDate());
-  var state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var state={};try{state=JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){}
   var sigs={};
-  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function persist(){try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  function wipe(){try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY)}catch(e){}}
   function updateServices(){
     $$('.opt input').forEach(function(i){var l=i.closest('label');l.querySelector('.pick').textContent=i.checked?'Selected ✓':'Select';l.querySelector('.st').textContent=i.checked?'☑ Selected':'☐ Not selected';l.classList.toggle('sel',i.checked)});
   }
@@ -319,8 +322,15 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
       var blob=doc.output('blob');
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();
       setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
-      say('Saved: '+file+'. Look in your Downloads or Files app.'+(m.length?' Tip: it has no '+m.join(' or ')+' yet.':''));
+      wipe();
+      say('Saved: '+file+'. Look in your Downloads or Files app. Your entries were cleared from this device.'+(m.length?' Tip: it has no '+m.join(' or ')+' yet.':''));
     }).catch(function(e){say('Sorry, the PDF could not be made. '+(e&&e.message||''))}).then(function(){btn.disabled=false});
+  });
+  var rb=$('#reset'),rt;
+  rb.addEventListener('click',function(){
+    if(rb.getAttribute('data-arm')){wipe();location.reload();return}
+    rb.setAttribute('data-arm','1');rb.textContent='Tap again to erase everything';
+    rt=setTimeout(function(){rb.removeAttribute('data-arm');rb.textContent='Start a new form'},5000);
   });
 })();
 </script>
